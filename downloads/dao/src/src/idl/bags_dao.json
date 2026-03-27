@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "name": "bags_dao",
+  "instructions": [
+    { "name": "initializeDao", "accounts":[ { "name": "dao", "isMut": true, "isSigner": true }, { "name": "user", "isMut": true, "isSigner": true }, { "name": "systemProgram", "isMut": false, "isSigner": false } ], "args":[ { "name": "name", "type": "string" }, { "name": "description", "type": "string" } ] },
+    { "name": "createProposal", "accounts":[ { "name": "proposal", "isMut": true, "isSigner": false }, { "name": "dao", "isMut": true, "isSigner": false }, { "name": "user", "isMut": true, "isSigner": true }, { "name": "systemProgram", "isMut": false, "isSigner": false } ], "args":[ { "name": "title", "type": "string" }, { "name": "description", "type": "string" }, { "name": "proposalId", "type": "u64" } ] },
+    { "name": "vote", "accounts":[ { "name": "proposal", "isMut": true, "isSigner": false }, { "name": "user", "isMut": false, "isSigner": true } ], "args":[ { "name": "proposalId", "type": "u64" }, { "name": "approve", "type": "bool" } ] }
+  ],
+  "accounts":[
+    {
+      "name": "Dao",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "admin", "type": "publicKey" },
+          { "name": "name", "type": "string" },
+          { "name": "description", "type": "string" },
+          { "name": "proposalCount", "type": "u64" }
+        ],
+        "discriminator": [172, 244, 191, 72, 117, 65, 23, 165]
+      }
+    },
+    {
+      "name": "Proposal",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "dao", "type": "publicKey" },
+          { "name": "id", "type": "u64" },
+          { "name": "title", "type": "string" },
+          { "name": "description", "type": "string" },
+          { "name": "yesVotes", "type": "u64" },
+          { "name": "noVotes", "type": "u64" },
+          { "name": "executed", "type": "bool" },
+          { "name": "bump", "type": "u8" }
+        ],
+        "discriminator": [23, 192, 136, 79, 46, 186, 105, 241]
+      }
+    }
+  ],
+  "errors":[
+    { "code": 6000, "name": "ProposalNotInDao", "msg": "Proposal does not belong to this DAO" },
+    { "code": 6001, "name": "AlreadyVoted", "msg": "User has already voted" },
+    { "code": 6002, "name": "AlreadyExecuted", "msg": "Proposal already executed" },
+    { "code": 6003, "name": "NotEnoughVotes", "msg": "Not enough votes to execute" }
+  ]
+}
